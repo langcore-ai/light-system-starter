@@ -78,6 +78,42 @@ type IsEquivalent<Left, Right> = [Left] extends [Right]
 /** 在编译期拒绝声明文件与 Runtime SDK 发生结构漂移。 */
 type AssertEquivalent<Value extends true> = Value;
 
+/** TS7.1 比较多层别名包裹的泛型返回时会丢失行参数；默认签名与任意行实例分别验证。 */
+type OutsideDatabaseContract<
+	Database extends { sql: (...args: never[]) => unknown },
+> = {
+	members: Omit<Database, "sql">;
+	sqlParameters: Parameters<Database["sql"]>;
+	sqlResult: ReturnType<Database["sql"]>;
+};
+
+declare const globalOutsideDatabase: Noumi.OutsideDatabase;
+declare const runtimeOutsideDatabase: RuntimeOutsideDatabase;
+declare const globalOutsideFactoryDatabase: ReturnType<Noumi.OutsideDbFactory>;
+declare const runtimeOutsideFactoryDatabase: ReturnType<RuntimeOutsideDbFactory>;
+
+/** 对任意合法行同时校验泛型约束、参数与结果，不能退化为只验证默认行。 */
+type _OutsideSqlGenericMatches<Row extends Noumi.OutsideDbRow> = AssertEquivalent<
+	IsEquivalent<
+		typeof globalOutsideDatabase.sql<Row>,
+		typeof runtimeOutsideDatabase.sql<Row>
+	>
+>;
+type _OutsideFactorySqlGenericMatches<Row extends Noumi.OutsideDbRow> = AssertEquivalent<
+	IsEquivalent<
+		typeof globalOutsideFactoryDatabase.sql<Row>,
+		typeof runtimeOutsideFactoryDatabase.sql<Row>
+	>
+>;
+
+/** 负控：显式选择行类型后，不能悄悄返回未收窄的默认行。 */
+type _OutsideSqlRejectsDefaultRow = AssertEquivalent<
+	IsEquivalent<
+		ReturnType<typeof globalOutsideDatabase.sql<{ id: string }>>,
+		Promise<Noumi.OutsideDbResult>
+	> extends false ? true : false
+>;
+
 /** App Storage 全局声明的完整公共结构。 */
 type GlobalAppStorageContract = {
 	capabilities: Noumi.FileCapabilities;
@@ -171,8 +207,12 @@ type GlobalOutsideDatabaseContract = {
 	success: Noumi.OutsideDbSuccess<{ id: string }>;
 	failure: Noumi.OutsideDbFailure;
 	result: Noumi.OutsideDbResult<{ id: string }>;
-	database: Noumi.OutsideDatabase;
-	factory: Noumi.OutsideDbFactory;
+	database: OutsideDatabaseContract<Noumi.OutsideDatabase>;
+	factory: {
+		members: Omit<Noumi.OutsideDbFactory, never>;
+		parameters: Parameters<Noumi.OutsideDbFactory>;
+		result: OutsideDatabaseContract<ReturnType<Noumi.OutsideDbFactory>>;
+	};
 	transportError: Noumi.OutsideDbTransportError;
 };
 
@@ -189,8 +229,12 @@ type RuntimeOutsideDatabaseContract = {
 	success: RuntimeOutsideDbSuccess<{ id: string }>;
 	failure: RuntimeOutsideDbFailure;
 	result: RuntimeOutsideDbResult<{ id: string }>;
-	database: RuntimeOutsideDatabase;
-	factory: RuntimeOutsideDbFactory;
+	database: OutsideDatabaseContract<RuntimeOutsideDatabase>;
+	factory: {
+		members: Omit<RuntimeOutsideDbFactory, never>;
+		parameters: Parameters<RuntimeOutsideDbFactory>;
+		result: OutsideDatabaseContract<ReturnType<RuntimeOutsideDbFactory>>;
+	};
 	transportError: RuntimeOutsideDbTransportError;
 };
 
