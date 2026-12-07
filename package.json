@@ -11,22 +11,21 @@
 		"typecheck": "bun ./node_modules/tsrs/bin/tsrs --noEmit --fast false --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.client.json && bun ./node_modules/tsrs/bin/tsrs --noEmit --fast false --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.tooling.json"
 	},
 	"dependencies": {
-		"@tailwindcss/vite": "^4.3.3",
-		"@types/react": "19.2.18",
-		"@types/react-dom": "19.2.7",
-		"@vitejs/plugin-react": "6.1.2",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
+		"@vitejs/plugin-react": "6.3.1",
 		"class-variance-authority": "^0.7.1",
-		"cn": "^0.2.6",
-		"lucide-react": "^1.16.0",
-		"react": "19.2.9",
-		"react-dom": "19.2.9",
-		"tailwindcss": "^4.3.3",
-		"typescript": "7.1.1-rc",
-		"vite": "8.3.5"
+		"cn": "^0.5.2",
+		"lucide-react": "1.88.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"tailwindcss": "^4.3.5",
+		"tsrs": "7.1.0-rc.1",
+		"vite": "8.4.1"
 	},
 	"devDependencies": {
-		"@types/node": "24.19.2",
-		"bun-types": "1.4.4",
-		"tsrs": "7.1.0-rc.1"
+		"@types/node": "24.19.4",
+		"bun-types": "1.4.5"
 	}
 }
