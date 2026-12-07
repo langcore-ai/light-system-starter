@@ -8,7 +8,7 @@
 		"db:schema:write": "bun scripts/noumi-db-schema.ts schema:write",
 		"db:validate": "bun scripts/noumi-db-schema.ts validate",
 		"verify": "bun scripts/verify-static.ts",
-		"typecheck": "bun ./node_modules/typescript/bin/tsc --noEmit --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.client.json && bun ./node_modules/typescript/bin/tsc --noEmit --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.tooling.json"
+		"typecheck": "bun ./node_modules/tsrs/bin/tsrs --noEmit --fast false --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.client.json && bun ./node_modules/tsrs/bin/tsrs --noEmit --fast false --checkers ${NOUMI_TYPECHECK_PARALLELISM:-2} -p tsconfig.tooling.json"
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.3.3",
@@ -21,11 +21,12 @@
 		"react": "19.2.9",
 		"react-dom": "19.2.9",
 		"tailwindcss": "^4.3.3",
-		"typescript": "7.1.0-beta",
+		"typescript": "7.1.1-rc",
 		"vite": "8.3.5"
 	},
 	"devDependencies": {
 		"@types/node": "24.19.2",
-		"bun-types": "1.4.4"
+		"bun-types": "1.4.4",
+		"tsrs": "7.1.0-rc.1"
 	}
 }

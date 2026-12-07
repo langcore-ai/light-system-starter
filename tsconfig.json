@@ -1,12 +1,13 @@
 {
 	"compilerOptions": {
 		"jsx": "react-jsx",
+		"lib": ["ES2024", "DOM", "DOM.Iterable"],
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
 		"noEmit": true,
 		"skipLibCheck": true,
 		"strict": true,
-		"target": "ES2022",
+		"target": "ES2024",
 		"paths": {
 			"@/*": ["./src/client/*"]
 		}
